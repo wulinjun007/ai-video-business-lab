@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>工作台适配证据与评分</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="report"><main class="report-body"><p><a href="index.html">← 返回研究室</a></p>
+<header id="title-block-header">
+<h1 class="title">工作台适配证据与评分</h1>
+</header>
+<h1 id="github-工作台证据范围内的临时评分">GitHub
+工作台：证据范围内的临时评分</h1>
+<p>日期：2026-12-13。对象为 15 秒无口播竖屏分镜样题。这里只衡量 README
+是否描述了对应功能，不能证明实际可用、效果、性能、自动化或商业收益；每项标「文档可见」。未知分值不是零，不汇总、不作完整排名。</p>
+<h2 id="评分口径40--30--20--10">评分口径（40 / 30 / 20 / 10）</h2>
+<ul>
+<li>业务适配 40：故事/剧本到分镜 10；角色场景资产 10；逐镜图片或视频生成
+10；剪辑导出及字幕
+10。只要明确描述计入，没找到证据记未知；成片质量与本次样题通过仍要实跑。</li>
+<li>本地与远程协同 30：本地推理模型接入 10；远程模型接入
+10；有证据说明同一任务可自动路由或编排本地与远程模型
+10。只会本地保存或手动切换不满足第三项。</li>
+<li>追踪恢复 20：任务状态/执行记录 5；产物或项目持久化 5；失败恢复/补齐
+5；能安全识别已有远程任务、避免重复执行 5。</li>
+<li>维护许可 10：明确许可证及其主要用途边界 5；本次可核验 HEAD
+或更新日期
+5。这仅证明信息可查，不代表许可证适用于每种商业使用、项目持续维护或安全可靠。</li>
+</ul>
+<p>例如「20 已证 / 10 未知」表示 20 分的功能描述可见，另 10
+分尚无充分证据；不代表未知项不能实现。没有将 README
+宣称、第三方目录描述或独立运行验证混为一谈。</p>
+<table>
+<thead>
+<tr>
+<th>候选及核验线索</th>
+<th style="text-align: right;">业务 /40</th>
+<th style="text-align: right;">本地与远程 /30</th>
+<th style="text-align: right;">追踪恢复 /20</th>
+<th style="text-align: right;">维护许可 /10</th>
+<th>主要不足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://github.com/HBAI-Ltd/Toonflow-app/blob/master/README.md">Toonflow-app</a>，HEAD
+<code>4c38a988cf15</code></td>
+<td style="text-align: right;">30 已证，10 未知</td>
+<td style="text-align: right;">20 已证，10 未知</td>
+<td style="text-align: right;">未知</td>
+<td style="text-align: right;">10 已证</td>
+<td>文档有剧本、角色场景、镜头视频、剪辑下载及本地大模型/远程
+API；字幕细节、本地远程自动协同、任务状态、持久化与故障恢复待核。README
+的容器日志不足以证明任务级追踪。MIT 声明可见。</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/looplj/reveric/blob/master/README.md">Reveric</a>，HEAD
+<code>c17963815109</code></td>
+<td style="text-align: right;">40 已证</td>
+<td style="text-align: right;">20 已证，10 未知</td>
+<td style="text-align: right;">5 已证，15 未知</td>
+<td style="text-align: right;">10 已证</td>
+<td>文档明确剧本、画布资产、镜头、字幕剪辑及导出；列出 Ollama
+等自建网关与远程服务、SQLite
+与历史版本。未核实自动本地/远程路由、任务故障恢复和防重复。源码可用但非
+OSI 开源；作者对免费内部使用与收费部署/二次开发设不同条件。</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Swayingleaves/novanova-studio/blob/master/README.md">Novanova
+Studio</a>，HEAD <code>121bdcde0419</code></td>
+<td style="text-align: right;">30 已证，10 未知</td>
+<td style="text-align: right;">10 已证，20 未知</td>
+<td style="text-align: right;">15 已证，5 未知</td>
+<td style="text-align: right;">10 已证</td>
+<td>文档描述剧本到分镜、资产与成片；远程模型、SSE 状态、数据库留存和
+Redis Stream
+失败恢复。字幕导出、本地推理接入、跨本地与远程自动路由及防重复待核。MIT
+徽章可见，使用前核对 LICENSE 原文与依赖。</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/yi1108/printfilm/blob/main/README.md">printfilm</a>，HEAD
+<code>08ca2b663aac</code></td>
+<td style="text-align: right;">40 已证</td>
+<td style="text-align: right;">10 已证，20 未知</td>
+<td style="text-align: right;">15 已证，5 未知</td>
+<td style="text-align: right;">10 已证</td>
+<td>文档描述文案、分镜、风格参考图、逐镜生成、字幕和下载；有任务记录、保留素材及失败补齐。开源版默认统一调用远程
+TokenFree；本地推理和本地/远程自动路由未核。失败后是否避免重复计费未核。MIT
+徽章可见。</td>
+</tr>
+</tbody>
+</table>
+<p>各项数字仅是按照固定功能清单统计已找到的文档说明，并非「百分之多少概率实现」；README
+未命中时保留未知。缺失项最多存在于不同子项，不应用已证得分相加作为项目优劣总分。</p>
+<h2
+id="要形成可比较的最终排名最小补充验证">要形成可比较的最终排名，最小补充验证</h2>
+<ol type="1">
+<li>分别锁定仓库 commit，读取 LICENSE
+与运行配置；核对商用使用、付费代部署、依赖与模型许可。Reveric
+对成片变现和向外收费部署的授权边界不同，需分别处理。</li>
+<li>四个工作台均输入同一份 15 秒脱敏样题；核对 9:16、3
+镜、字幕、无口播、时长及视频导出，保存真实产物与操作录屏。</li>
+<li>同一工作台分别连接现有本地 Ollama 模型和远程模型，记录模型
+ID、输入传输位置、实际调用日志。故意模拟一方不可用，检查是否自动路由或需手动切换；不可用的凭证条件下标未测。</li>
+<li>在生成期间模拟超时与人工退回，记录任务
+ID、产物路径、原结果与调用次数；恢复前查询供应商任务状态，核对是否重复执行或重复收费。若供应商不提供状态查询或幂等键，标记该边界。</li>
+<li>满足四维证据后再按 40/30/20/10
+计算总分；限制商用或不可用的重要条件单列为淘汰门槛，不能用高总分抵消。</li>
+</ol>
+<p>本机单模型基线 <code>qwen3:4b</code> 的 15 秒分镜请求 90.01
+秒超时，未取得可用结果；Docker CLI 可用但 daemon
+未连接。以上工作台尚未完成统一样题或恢复实测。</p>
+</main></body>
+</html>

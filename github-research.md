@@ -145,7 +145,7 @@ GitHub API 实查查询 `ai short drama video generator`、`ai video generator w
 
 ## 本机环境与试跑限制
 
-本机 Node v22.12.0、Docker CLI 29.5.3、FFmpeg、Ollama 均存在；Docker daemon 当次检查未连接。Ollama 列出 qwen3:4b 等本地模型。以上只证明工具可检测，不证明任何项目可正常运行；未启用服务，不读取或暴露 API 凭证。本机单模型基线：`ollama run qwen3:4b` 输入统一 15 秒无口播样题，90.01 秒超时，未取得可用结果；记录在 `work/github-single-model-baseline.txt`。它不等同于前三名项目试跑。
+本机 Node v22.12.0、Docker CLI 29.5.3、FFmpeg、Ollama 均存在；Docker daemon 当次检查未连接。Ollama 列出 qwen3:4b 等本地模型。以上只证明工具可检测，不证明任何项目可正常运行；未启用服务，不读取或暴露 API 凭证。本机单模型基线：`ollama run qwen3:4b` 输入统一 15 秒无口播样题，90.01 秒超时，未取得可用结果；另一次不同的 30 秒食品安全样题获得三镜头草稿，但建议使用具体机构标志而未提供授权依据，未通过交付审核；两次样题不同，不能作为项目间对照，也不等同于前三名项目试跑。
 
 ## 验收及恢复建议
 
