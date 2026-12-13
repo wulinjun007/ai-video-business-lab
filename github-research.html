@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AI 短剧工作流候选研究</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="report"><main class="report-body"><p><a href="index.html">← 返回研究室</a></p>
+<header id="title-block-header">
+<h1 class="title">AI 短剧工作流候选研究</h1>
+</header>
+<h1 id="ai-短剧工作流github-检索记录">AI 短剧工作流：GitHub
+检索记录</h1>
+<p>检索日期：2026-12-13（Asia/Shanghai）。统一样题：15
+秒无口播竖屏视频，便利店顾客忘带钱包，店员协助找回；输出 3
+个镜头、中文短字幕和 9:16 MP4，时长合计 15
+秒，不含真实品牌，保留分镜和生成参数。</p>
+<p>GitHub API 实查查询
+<code>ai short drama video generator</code>、<code>ai video generator workflow</code>
+等，按 stars 降序；继续查时 API 返回 403 限流。另检索
+<code>AI 短剧 漫剧 本地 AI workflow GitHub</code>、<code>AI short drama creator workflow</code>
+并查看仓库原始 README。以下 20 个为 <a
+href="https://github.com/DU8866-nice/awesome-ai-drama">Awesome AI Drama
+一站式平台列表</a> 的 2026-12-09 星标快照前
+20，按该目录星标降序，后续逐一读取了官方
+README；这是候选发现与人气参考，不是全站穷尽结果，也不是综合质量排名。</p>
+<p>用户要求的 40% 业务适配 / 30% 本地远程协同 / 20% 追踪恢复 / 10%
+维护许可综合打分需要分别检查证据与统一样题运行；目前没有完成，缺失不得记为满分、也不把未知硬记为
+0
+冒充结论。全部能力和图解为各项目文档可见的声明，均未验证实际模型切换、Agent
+交接、故障恢复和成本。Stars 不等于质量。</p>
+<table>
+<thead>
+<tr>
+<th>人气顺序</th>
+<th>官方项目及版本线索</th>
+<th style="text-align: right;">目录星标快照</th>
+<th>可借鉴工作步骤（机制示意）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a
+href="https://github.com/HBAI-Ltd/Toonflow-app/blob/master/README.md">Toonflow-app</a>
+· 4c38a988cf15</td>
+<td style="text-align: right;">24.0k</td>
+<td>无限画布 → 角色与分镜 → 本地部署 / 多模型</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a
+href="https://github.com/chatfire-AI/huobao-drama/blob/main/README.md">huobao-drama</a>
+· c624e5b91ea1</td>
+<td style="text-align: right;">18.3k</td>
+<td>创意 → 剧本解析 → 分镜视频 → 剪辑合成</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a
+href="https://github.com/Forget-C/Jellyfish/blob/main/README.md">Jellyfish</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">7.6k</td>
+<td>项目 → 分镜与一致性管理 → 镜头导出</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a
+href="https://github.com/ArcReel/ArcReel/blob/main/README.md">ArcReel</a>
+· 429caaf6f434</td>
+<td style="text-align: right;">7.4k</td>
+<td>剧本 → 角色场景资产 → Agent 审核与生成 → 剪映草稿</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a
+href="https://github.com/yi1108/printfilm/blob/main/README.md">printfilm</a>
+· 08ca2b663aac</td>
+<td style="text-align: right;">7.1k</td>
+<td>需求 → 分镜 → 分阶段生成 → 缺失素材补齐</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a
+href="https://github.com/dramaclaw/dramaclaw/blob/main/README.md">dramaclaw</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">6.7k</td>
+<td>文本 → Agent 确认 → 制片流水线 → 片段</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a
+href="https://github.com/MemeCalculate/moyin-creator/blob/main/README.md">moyin-creator</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">4.9k</td>
+<td>剧本解析 → 角色参考图 → 分镜 → 批量生成</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a
+href="https://github.com/xuanyustudio/LocalMiniDrama/blob/main/README.md">LocalMiniDrama</a>
+· 534a7b64e131</td>
+<td style="text-align: right;">2.6k</td>
+<td>故事 → 分镜 → 视频</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a
+href="https://github.com/shuyu-labs/BigBanana-AI-Director/blob/main/README.md">BigBanana-AI-Director</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">2.5k</td>
+<td>剧本 → 资产 → 首尾关键帧 → 视频</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a
+href="https://github.com/ddcat-ai/open-ai-canvas/blob/main/README.md">open-ai-canvas</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">2.2k</td>
+<td>小说 → 拆集 → 人物 → 分镜 → 视频 / 时间线</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a
+href="https://github.com/xhongc/ai_story/blob/main/README.md">ai_story</a>
+· c6fce27af32f</td>
+<td style="text-align: right;">2.2k</td>
+<td>故事 → 素材 → 视频拼接</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a
+href="https://github.com/LingyiChen-AI/AIComicBuilder/blob/main/README.md">AIComicBuilder</a>
+· e01e7dd50113</td>
+<td style="text-align: right;">2.0k</td>
+<td>剧本 → 角色 → 分镜 → 动态漫画</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a
+href="https://github.com/shijue-aid/aid-studio/blob/main/README.md">aid-studio</a>
+· e09ee1cdafd3</td>
+<td style="text-align: right;">2.0k</td>
+<td>剧本 → 角色场景 → 分镜 → 成片预览</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a
+href="https://github.com/Stonewuu/ai-fusion-video/blob/main/README.md">ai-fusion-video</a>
+· d8815facab5b</td>
+<td style="text-align: right;">1.9k</td>
+<td>输入 → Agent 视频任务 → 成片</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a
+href="https://github.com/LingGuoAI/LingGuo-Drama/blob/main/README.md">LingGuo-Drama</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">1.7k</td>
+<td>文本 → 任务 → FFmpeg 合成</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a
+href="https://github.com/alibaba/lumenx/blob/main/README.md">lumenx</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">1.5k</td>
+<td>小说 → 剧本分析 → 角色 → 分镜 → 视频</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a
+href="https://github.com/looplj/reveric/blob/master/README.md">reveric</a>
+· c17963815109</td>
+<td style="text-align: right;">1.1k</td>
+<td>小说剧本 → 智能体 → 画布 / 导演台 → 编辑</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a
+href="https://github.com/Swayingleaves/novanova-studio/blob/master/README.md">novanova-studio</a>
+· 121bdcde0419</td>
+<td style="text-align: right;">1.1k</td>
+<td>创意 → AgentScope 画布 → 异步任务 → 恢复</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a
+href="https://github.com/0xsline/StoryGen-Atelier/blob/main/README.md">StoryGen-Atelier</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">1.0k</td>
+<td>分镜 → Gemini 关键帧 → Veo 片段 → ffmpeg</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a
+href="https://github.com/TypeTale/TypeTale/blob/main/README.md">TypeTale</a>
+· HEAD 未取得</td>
+<td style="text-align: right;">928</td>
+<td>故事 → 角色 → 模型素材 → 视频</td>
+</tr>
+</tbody>
+</table>
+<p>版本说明：带哈希者是本次 git ls-remote HEAD 查询所得前 12 位；README
+来自对应活动分支且没有固定到哈希，故哈希只能作为检索线索，不能作为逐文件锁定证明；其余
+HEAD 查询失败。上述目录说明及星标是其 2026-12-09 快照，可能已变。</p>
+<h2 id="每项机制示意与复制入口">每项机制示意与复制入口</h2>
+<p>以下箭头仅重绘文档所述阶段；不代表均有自动分工、自动选模或恢复。各项目的可执行启动命令以对应
+README 为准，不能仅凭克隆声称试跑完成。</p>
+<h3 id="1-toonflow-app">1. Toonflow-app</h3>
+<p><code>无限画布 → 角色与分镜 → 本地部署 / 多模型</code> 官方材料：<a
+href="https://github.com/HBAI-Ltd/Toonflow-app/blob/master/README.md">Toonflow-app
+README</a>。
+复制入口：<code>git clone https://github.com/HBAI-Ltd/Toonflow-app.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="2-huobao-drama">2. huobao-drama</h3>
+<p><code>创意 → 剧本解析 → 分镜视频 → 剪辑合成</code> 官方材料：<a
+href="https://github.com/chatfire-AI/huobao-drama/blob/main/README.md">huobao-drama
+README</a>。
+复制入口：<code>git clone https://github.com/chatfire-AI/huobao-drama.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="3-jellyfish">3. Jellyfish</h3>
+<p><code>项目 → 分镜与一致性管理 → 镜头导出</code> 官方材料：<a
+href="https://github.com/Forget-C/Jellyfish/blob/main/README.md">Jellyfish
+README</a>。
+复制入口：<code>git clone https://github.com/Forget-C/Jellyfish.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="4-arcreel">4. ArcReel</h3>
+<p><code>剧本 → 角色场景资产 → Agent 审核与生成 → 剪映草稿</code>
+官方材料：<a
+href="https://github.com/ArcReel/ArcReel/blob/main/README.md">ArcReel
+README</a>。
+复制入口：<code>git clone https://github.com/ArcReel/ArcReel.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="5-printfilm">5. printfilm</h3>
+<p><code>需求 → 分镜 → 分阶段生成 → 缺失素材补齐</code> 官方材料：<a
+href="https://github.com/yi1108/printfilm/blob/main/README.md">printfilm
+README</a>。
+复制入口：<code>git clone https://github.com/yi1108/printfilm.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="6-dramaclaw">6. dramaclaw</h3>
+<p><code>文本 → Agent 确认 → 制片流水线 → 片段</code> 官方材料：<a
+href="https://github.com/dramaclaw/dramaclaw/blob/main/README.md">dramaclaw
+README</a>。
+复制入口：<code>git clone https://github.com/dramaclaw/dramaclaw.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="7-moyin-creator">7. moyin-creator</h3>
+<p><code>剧本解析 → 角色参考图 → 分镜 → 批量生成</code> 官方材料：<a
+href="https://github.com/MemeCalculate/moyin-creator/blob/main/README.md">moyin-creator
+README</a>。
+复制入口：<code>git clone https://github.com/MemeCalculate/moyin-creator.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="8-localminidrama">8. LocalMiniDrama</h3>
+<p><code>故事 → 分镜 → 视频</code> 官方材料：<a
+href="https://github.com/xuanyustudio/LocalMiniDrama/blob/main/README.md">LocalMiniDrama
+README</a>。
+复制入口：<code>git clone https://github.com/xuanyustudio/LocalMiniDrama.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="9-bigbanana-ai-director">9. BigBanana-AI-Director</h3>
+<p><code>剧本 → 资产 → 首尾关键帧 → 视频</code> 官方材料：<a
+href="https://github.com/shuyu-labs/BigBanana-AI-Director/blob/main/README.md">BigBanana-AI-Director
+README</a>。
+复制入口：<code>git clone https://github.com/shuyu-labs/BigBanana-AI-Director.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="10-open-ai-canvas">10. open-ai-canvas</h3>
+<p><code>小说 → 拆集 → 人物 → 分镜 → 视频 / 时间线</code> 官方材料：<a
+href="https://github.com/ddcat-ai/open-ai-canvas/blob/main/README.md">open-ai-canvas
+README</a>。
+复制入口：<code>git clone https://github.com/ddcat-ai/open-ai-canvas.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="11-ai_story">11. ai_story</h3>
+<p><code>故事 → 素材 → 视频拼接</code> 官方材料：<a
+href="https://github.com/xhongc/ai_story/blob/main/README.md">ai_story
+README</a>。
+复制入口：<code>git clone https://github.com/xhongc/ai_story.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="12-aicomicbuilder">12. AIComicBuilder</h3>
+<p><code>剧本 → 角色 → 分镜 → 动态漫画</code> 官方材料：<a
+href="https://github.com/LingyiChen-AI/AIComicBuilder/blob/main/README.md">AIComicBuilder
+README</a>。
+复制入口：<code>git clone https://github.com/LingyiChen-AI/AIComicBuilder.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="13-aid-studio">13. aid-studio</h3>
+<p><code>剧本 → 角色场景 → 分镜 → 成片预览</code> 官方材料：<a
+href="https://github.com/shijue-aid/aid-studio/blob/main/README.md">aid-studio
+README</a>。
+复制入口：<code>git clone https://github.com/shijue-aid/aid-studio.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="14-ai-fusion-video">14. ai-fusion-video</h3>
+<p><code>输入 → Agent 视频任务 → 成片</code> 官方材料：<a
+href="https://github.com/Stonewuu/ai-fusion-video/blob/main/README.md">ai-fusion-video
+README</a>。
+复制入口：<code>git clone https://github.com/Stonewuu/ai-fusion-video.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="15-lingguo-drama">15. LingGuo-Drama</h3>
+<p><code>文本 → 任务 → FFmpeg 合成</code> 官方材料：<a
+href="https://github.com/LingGuoAI/LingGuo-Drama/blob/main/README.md">LingGuo-Drama
+README</a>。
+复制入口：<code>git clone https://github.com/LingGuoAI/LingGuo-Drama.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="16-lumenx">16. lumenx</h3>
+<p><code>小说 → 剧本分析 → 角色 → 分镜 → 视频</code> 官方材料：<a
+href="https://github.com/alibaba/lumenx/blob/main/README.md">lumenx
+README</a>。
+复制入口：<code>git clone https://github.com/alibaba/lumenx.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="17-reveric">17. reveric</h3>
+<p><code>小说剧本 → 智能体 → 画布 / 导演台 → 编辑</code> 官方材料：<a
+href="https://github.com/looplj/reveric/blob/master/README.md">reveric
+README</a>。
+复制入口：<code>git clone https://github.com/looplj/reveric.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="18-novanova-studio">18. novanova-studio</h3>
+<p><code>创意 → AgentScope 画布 → 异步任务 → 恢复</code> 官方材料：<a
+href="https://github.com/Swayingleaves/novanova-studio/blob/master/README.md">novanova-studio
+README</a>。
+复制入口：<code>git clone https://github.com/Swayingleaves/novanova-studio.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="19-storygen-atelier">19. StoryGen-Atelier</h3>
+<p><code>分镜 → Gemini 关键帧 → Veo 片段 → ffmpeg</code> 官方材料：<a
+href="https://github.com/0xsline/StoryGen-Atelier/blob/main/README.md">StoryGen-Atelier
+README</a>。
+复制入口：<code>git clone https://github.com/0xsline/StoryGen-Atelier.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h3 id="20-typetale">20. TypeTale</h3>
+<p><code>故事 → 角色 → 模型素材 → 视频</code> 官方材料：<a
+href="https://github.com/TypeTale/TypeTale/blob/main/README.md">TypeTale
+README</a>。
+复制入口：<code>git clone https://github.com/TypeTale/TypeTale.git</code>；输入统一样题，按
+README
+启动并完成项目与模型配置，检查能否产出分镜、保留记录；尚未实跑，完成视频/失败恢复是否通过未知。</p>
+<h2 id="优先验证线索">优先验证线索</h2>
+<ul>
+<li><a href="https://github.com/xugualong-a11y/ai-short-drama-studio">AI
+Short Drama Studio</a>：README 声称 Planner、Reviewer、Reviser 三类
+Agent、人工审核与 SQLite
+资产版本和失败保留；其本地运行硬件、模型、密钥与实际恢复仍须验证。</li>
+<li><a href="https://github.com/BB20260410/ai-drama-canvas">AI Drama
+Canvas</a>：README 声称本地项目文件、Codex 接续和可恢复队列，标示
+Apache-2.0；本地部署不代表连接远程推理时素材不离开本机。</li>
+<li><a
+href="https://github.com/chatfire-AI/huobao-drama#-许可证--license">火宝短剧</a>：README
+声明 CC BY-NC-SA 4.0
+且未经作者书面许可禁止商用；不应直接用于付费服务。</li>
+<li><a
+href="https://github.com/dramaclaw/dramaclaw">DramaClaw</a>：README 声明
+Elastic License 2.0 及托管 SaaS 限制，需审查许可证全文。</li>
+<li><a href="https://github.com/MemeCalculate/moyin-creator">Moyin
+Creator</a>：README 声明 AGPL-3.0
+与其他商业授权，具体义务依真实使用形式核查。</li>
+</ul>
+<h2 id="本机环境与试跑限制">本机环境与试跑限制</h2>
+<p>本机 Node v22.12.0、Docker CLI 29.5.3、FFmpeg、Ollama 均存在；Docker
+daemon 当次检查未连接。Ollama 列出 qwen3:4b
+等本地模型。以上只证明工具可检测，不证明任何项目可正常运行；未启用服务，不读取或暴露
+API 凭证。本机单模型基线：<code>ollama run qwen3:4b</code> 输入统一 15
+秒无口播样题，90.01 秒超时，未取得可用结果；记录在
+<code>work/github-single-model-baseline.txt</code>。它不等同于前三名项目试跑。</p>
+<h2 id="验收及恢复建议">验收及恢复建议</h2>
+<p>记录每镜
+input_hash、shot_id、prompt_version、model_id、remote_job_id、输出路径、成本与状态。对超时先查询现有任务
+ID，确认失败后重试，避免未明状态直接重复调用；人工退回保留历史版本并仅重跑受影响镜头。实际供应商是否支持幂等键和远程查询需逐项核验。</p>
+<p>正常：样题 → 分镜 → 人工确认 → 资产 → 合成 → 导出。<br />
+超时：生成请求 → 超时 → 查远端 job ID → 取回已有结果 / 明确失败后重试 →
+合成。<br />
+退回：审核 → 标记问题镜头 → 保留历史 → 只重做该镜 → 重新审核 →
+合成。</p>
+</main></body>
+</html>
