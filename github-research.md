@@ -154,3 +154,8 @@ GitHub API 实查查询 `ai short drama video generator`、`ai video generator w
 正常：样题 → 分镜 → 人工确认 → 资产 → 合成 → 导出。  
 超时：生成请求 → 超时 → 查远端 job ID → 取回已有结果 / 明确失败后重试 → 合成。  
 退回：审核 → 标记问题镜头 → 保留历史 → 只重做该镜 → 重新审核 → 合成。
+
+
+## 2026-12-13 续查
+
+20 项已固定提交并补充样题、截图链接与复现入口。详见[固定版本与试跑续查](workflow-final.html)和[部署、推理与恢复证据矩阵](evidence-matrix.html)。完整四维排名和项目实际联调仍未完成。

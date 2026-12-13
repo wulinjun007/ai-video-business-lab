@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>短剧工作台研究</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css?v=20261213c" />
+</head>
+<body class="report"><main class="report-body"><p><a href="index.html">← 返回研究室</a></p>
+<header id="title-block-header">
+<h1 class="title">短剧工作台研究</h1>
+</header>
+<h1 id="ai-短剧工作台固定版本与试跑续查">AI
+短剧工作台：固定版本与试跑续查</h1>
+<p>检索日期：2026-12-13。20 个项目为已有候选池，来自第三方 2026-12-09
+Star 快照，不是按用户四项权重完成的业务排名，更不能说是全球前 20。GitHub
+搜索返回过限流，无法证明穷尽。此前 4 个项目的分项证据见
+scoring.md；下方逐项的状态是固定版本 README
+文档可见，不代表本机实测通过。</p>
+<p><strong>统一样题</strong>：15
+秒竖屏无口播；便利店顾客忘带钱包，店员帮助找回；无真实品牌。输入为上述说明；交付物为
+3 镜头分镜、简短中文字幕、9:16 MP4、每镜提示与资产记录；验收为时长共 15
+秒、故事完整、无口播、无真实品牌、保留各镜和参数。</p>
+<p><strong>本机单模型基线</strong>：两个模型接受同一故事和验收目标，但提示词并非逐字相同；不宜作为严格模型对照。qwen3:4b
+使用 <code>--think=false</code>，120.03
+秒超时无可用输出；deepseek-r1:1.5b 42.17 秒返回三个 3 秒镜头，总计 9
+秒，且故事没有完成找回，不通过。后者仅生成文字，无任何真实视频；两者均未证明项目工作台运行、远程调用、交接、恢复或成本。人工可将
+3 个镜头修为 5+5+5
+秒并补回钱包的动作，但那只是修改建议，未实际复测。</p>
+<p><strong>运行环境</strong>：Docker 客户端可用，但
+<code>docker info</code> 不能连接
+<code>~/.colima/plane/docker.sock</code>，<code>docker compose</code>
+不是已安装命令。Jellyfish 与 Toonflow 的文档提供 Compose
+方式，当前此路受阻；Toonflow 另有 macOS 安装包，火宝短剧提供本地 Node
+安装，但尚未安装、试运行或配置远程模型。不能把本地命令存在等同于项目实跑，也没有用现有凭证支付或调用远程模型。</p>
+<p><strong>评分说明</strong>：用户的 40/30/20/10
+分项要求尚未完整核实；没有把未知当
+0、没有虚构总分，也没有将快照人气排名说成业务排序。以下每项附固定提交的官方
+README；截图链接是 URL 的 HTTP HEAD
+检查可达，尚未逐张视觉审看，不能视为功能或版本运行证明。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>已锁定版本</th>
+<th>机制示意</th>
+<th>截图线索 / 状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://github.com/HBAI-Ltd/Toonflow-app/blob/4c38a988cf15864603b322baa1cf23be2e4f1bad/README.md">Toonflow-app</a></td>
+<td><code>4c38a988cf15</code></td>
+<td>无限画布 → 角色与分镜 → 本地部署 / 多模型</td>
+<td><a
+href="https://raw.githubusercontent.com/HBAI-Ltd/Toonflow-app/4c38a988cf15864603b322baa1cf23be2e4f1bad/docs/images/screenshots/trumanMapTimeline.webp">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/chatfire-AI/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/README.md">huobao-drama</a></td>
+<td><code>c624e5b91ea1</code></td>
+<td>创意 → 剧本解析 → 分镜视频 → 剪辑合成</td>
+<td><a
+href="https://raw.githubusercontent.com/chatfire-AI/huobao-drama/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/docs/screenshots/02-create-drama.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Forget-C/Jellyfish/blob/2873f60479e904df7880c81349d8023701bfe3d6/README.md">Jellyfish</a></td>
+<td><code>2873f60479e9</code></td>
+<td>项目 → 分镜与一致性管理 → 镜头导出</td>
+<td><a
+href="https://raw.githubusercontent.com/Forget-C/Jellyfish/2873f60479e904df7880c81349d8023701bfe3d6/docs/img/canvas-walkthrough.gif">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/ArcReel/ArcReel/blob/429caaf6f4344ca5b02b0a6505ba01d434cb9790/README.md">ArcReel</a></td>
+<td><code>429caaf6f434</code></td>
+<td>剧本 → 角色场景资产 → Agent 审核与生成 → 剪映草稿</td>
+<td><a
+href="https://raw.githubusercontent.com/ArcReel/ArcReel/429caaf6f4344ca5b02b0a6505ba01d434cb9790/docs/assets/screenshots/hero.webp">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/yi1108/printfilm/blob/08ca2b663aac3b85fd3239b9f03595de2e42ff36/README.md">printfilm</a></td>
+<td><code>08ca2b663aac</code></td>
+<td>需求 → 分镜 → 分阶段生成 → 缺失素材补齐</td>
+<td><a
+href="https://raw.githubusercontent.com/yi1108/printfilm/08ca2b663aac3b85fd3239b9f03595de2e42ff36/docs/images/image-20260910-studio.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/dramaclaw/dramaclaw/blob/f7327fcaab0a8db7e23ed01742d6196ff6d7c342/README.md">dramaclaw</a></td>
+<td><code>f7327fcaab0a</code></td>
+<td>文本 → Agent 确认 → 制片流水线 → 片段</td>
+<td><a
+href="https://raw.githubusercontent.com/dramaclaw/dramaclaw/f7327fcaab0a8db7e23ed01742d6196ff6d7c342/assets/readme/previz-canvas-node.gif">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/MemeCalculate/moyin-creator/blob/09126b4731b913a080cd8af54ec52ecd670fd2d1/README.md">moyin-creator</a></td>
+<td><code>09126b4731b9</code></td>
+<td>剧本解析 → 角色参考图 → 分镜 → 批量生成</td>
+<td>未确认可访问的仓库内图片</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/xuanyustudio/LocalMiniDrama/blob/534a7b64e1310db0230bdda846893776afadc931/README.md">LocalMiniDrama</a></td>
+<td><code>534a7b64e131</code></td>
+<td>故事 → 分镜 → 视频</td>
+<td><a
+href="https://raw.githubusercontent.com/xuanyustudio/LocalMiniDrama/534a7b64e1310db0230bdda846893776afadc931/%E9%A1%B9%E7%9B%AE%E6%88%AA%E5%9B%BE/%E7%94%BB%E5%B8%83%E6%A8%A1%E5%BC%8F.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/shuyu-labs/BigBanana-AI-Director/blob/6770a5f204be250b3ceff7028755f1dc576ed181/README.md">BigBanana-AI-Director</a></td>
+<td><code>6770a5f204be</code></td>
+<td>剧本 → 资产 → 首尾关键帧 → 视频</td>
+<td><a
+href="https://raw.githubusercontent.com/shuyu-labs/BigBanana-AI-Director/6770a5f204be250b3ceff7028755f1dc576ed181/images/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/ddcat-ai/open-ai-canvas/blob/1d30d601eecaa2645fd9bdd430836d72417353e6/README.md">open-ai-canvas</a></td>
+<td><code>1d30d601eeca</code></td>
+<td>小说 → 拆集 → 人物 → 分镜 → 视频 / 时间线</td>
+<td><a
+href="https://raw.githubusercontent.com/ddcat-ai/open-ai-canvas/1d30d601eecaa2645fd9bdd430836d72417353e6/assets/screenshots/storyboard.jpg">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/xhongc/ai_story/blob/c6fce27af32f4b433dddc5872ceff0002211e0fa/README.md">ai_story</a></td>
+<td><code>c6fce27af32f</code></td>
+<td>故事 → 素材 → 视频拼接</td>
+<td><a
+href="https://raw.githubusercontent.com/xhongc/ai_story/c6fce27af32f4b433dddc5872ceff0002211e0fa/docs/images/sota.jpg">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/LingyiChen-AI/AIComicBuilder/blob/e01e7dd501131922fb5051ec36926271d394b4d3/README.md">AIComicBuilder</a></td>
+<td><code>e01e7dd50113</code></td>
+<td>剧本 → 角色 → 分镜 → 动态漫画</td>
+<td><a
+href="https://raw.githubusercontent.com/LingyiChen-AI/AIComicBuilder/e01e7dd501131922fb5051ec36926271d394b4d3/images/demo/%E5%88%86%E9%9B%86%E7%AE%A1%E7%90%86.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/shijue-aid/aid-studio/blob/e09ee1cdafd36521953c9ca39423f7a15f6dc200/README.md">aid-studio</a></td>
+<td><code>e09ee1cdafd3</code></td>
+<td>剧本 → 角色场景 → 分镜 → 成片预览</td>
+<td><a
+href="https://raw.githubusercontent.com/shijue-aid/aid-studio/e09ee1cdafd36521953c9ca39423f7a15f6dc200/references/product/workflow-stages.jpg">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Stonewuu/ai-fusion-video/blob/d8815facab5b1ea6fd784b800b5682497f3f2853/README.md">ai-fusion-video</a></td>
+<td><code>d8815facab5b</code></td>
+<td>输入 → Agent 视频任务 → 成片</td>
+<td>未确认可访问的仓库内图片</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/LingGuoAI/LingGuo-Drama/blob/8a6924adf8142678919b4d9a08b9d60c49dcfbed/README.md">LingGuo-Drama</a></td>
+<td><code>8a6924adf814</code></td>
+<td>文本 → 任务 → FFmpeg 合成</td>
+<td>未确认可访问的仓库内图片</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/alibaba/lumenx/blob/26ce27e051322896a9b1ebb5c93611b5fbf7f9ec/README.md">lumenx</a></td>
+<td><code>26ce27e05132</code></td>
+<td>小说 → 剧本分析 → 角色 → 分镜 → 视频</td>
+<td><a
+href="https://raw.githubusercontent.com/alibaba/lumenx/26ce27e051322896a9b1ebb5c93611b5fbf7f9ec/docs/images/studio-storyboard.jpg">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/looplj/reveric/blob/c17963815109642bfa5bfec40383fe3c13543b37/README.md">reveric</a></td>
+<td><code>c17963815109</code></td>
+<td>小说剧本 → 智能体 → 画布 / 导演台 → 编辑</td>
+<td><a
+href="https://raw.githubusercontent.com/looplj/reveric/c17963815109642bfa5bfec40383fe3c13543b37/.github/images/canvas.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Swayingleaves/novanova-studio/blob/121bdcde0419ad38ed9830850e8086688a27f207/README.md">novanova-studio</a></td>
+<td><code>121bdcde0419</code></td>
+<td>创意 → AgentScope 画布 → 异步任务 → 恢复</td>
+<td><a
+href="https://raw.githubusercontent.com/Swayingleaves/novanova-studio/121bdcde0419ad38ed9830850e8086688a27f207/github_images/homepage2-compressed.webp">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/0xsline/StoryGen-Atelier/blob/033e0c6ea2e54be23209cbaf29875b401e8a2010/README.md">StoryGen-Atelier</a></td>
+<td><code>033e0c6ea2e5</code></td>
+<td>分镜 → Gemini 关键帧 → Veo 片段 → ffmpeg</td>
+<td><a
+href="https://raw.githubusercontent.com/0xsline/StoryGen-Atelier/033e0c6ea2e54be23209cbaf29875b401e8a2010/exampleImg/all.png">仓库内图片</a>（HTTP
+200；未视检）</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/TypeTale/TypeTale/blob/7b8a8da2e381b82c02fa4975390298f1486260ad/README.md">TypeTale</a></td>
+<td><code>7b8a8da2e381</code></td>
+<td>故事 → 角色 → 模型素材 → 视频</td>
+<td>未确认可访问的仓库内图片</td>
+</tr>
+</tbody>
+</table>
+<h2 id="逐项复现入口">逐项复现入口</h2>
+<p>下面的命令只取得固定代码，不等于完成安装或试跑。先检查对应 README
+的依赖、许可证和外部调用条款，按官方安装要求启动并配置模型；统一输入上面的样题，核对分镜、时长、成片、模型位置和日志。没有远程凭证或环境时标为未验证；执行项目的安装脚本前应先了解其作用与资源需求。</p>
+<h3 id="toonflow-app">Toonflow-app</h3>
+<p>机制示意：<code>无限画布 → 角色与分镜 → 本地部署 / 多模型</code>。 <a
+href="https://github.com/HBAI-Ltd/Toonflow-app/blob/4c38a988cf15864603b322baa1cf23be2e4f1bad/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/HBAI-Ltd/Toonflow-app.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> Toonflow-app</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 4c38a988cf15864603b322baa1cf23be2e4f1bad</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="huobao-drama">huobao-drama</h3>
+<p>机制示意：<code>创意 → 剧本解析 → 分镜视频 → 剪辑合成</code>。 <a
+href="https://github.com/chatfire-AI/huobao-drama/blob/c624e5b91ea1645ad6fd8737e7167dec4c99d60e/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/chatfire-AI/huobao-drama.git</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> huobao-drama</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout c624e5b91ea1645ad6fd8737e7167dec4c99d60e</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="jellyfish">Jellyfish</h3>
+<p>机制示意：<code>项目 → 分镜与一致性管理 → 镜头导出</code>。 <a
+href="https://github.com/Forget-C/Jellyfish/blob/2873f60479e904df7880c81349d8023701bfe3d6/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Forget-C/Jellyfish.git</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> Jellyfish</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 2873f60479e904df7880c81349d8023701bfe3d6</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="arcreel">ArcReel</h3>
+<p>机制示意：<code>剧本 → 角色场景资产 → Agent 审核与生成 → 剪映草稿</code>。
+<a
+href="https://github.com/ArcReel/ArcReel/blob/429caaf6f4344ca5b02b0a6505ba01d434cb9790/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ArcReel/ArcReel.git</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ArcReel</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 429caaf6f4344ca5b02b0a6505ba01d434cb9790</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="printfilm">printfilm</h3>
+<p>机制示意：<code>需求 → 分镜 → 分阶段生成 → 缺失素材补齐</code>。 <a
+href="https://github.com/yi1108/printfilm/blob/08ca2b663aac3b85fd3239b9f03595de2e42ff36/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/yi1108/printfilm.git</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> printfilm</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 08ca2b663aac3b85fd3239b9f03595de2e42ff36</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="dramaclaw">dramaclaw</h3>
+<p>机制示意：<code>文本 → Agent 确认 → 制片流水线 → 片段</code>。 <a
+href="https://github.com/dramaclaw/dramaclaw/blob/f7327fcaab0a8db7e23ed01742d6196ff6d7c342/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/dramaclaw/dramaclaw.git</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> dramaclaw</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout f7327fcaab0a8db7e23ed01742d6196ff6d7c342</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="moyin-creator">moyin-creator</h3>
+<p>机制示意：<code>剧本解析 → 角色参考图 → 分镜 → 批量生成</code>。 <a
+href="https://github.com/MemeCalculate/moyin-creator/blob/09126b4731b913a080cd8af54ec52ecd670fd2d1/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/MemeCalculate/moyin-creator.git</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> moyin-creator</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 09126b4731b913a080cd8af54ec52ecd670fd2d1</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="localminidrama">LocalMiniDrama</h3>
+<p>机制示意：<code>故事 → 分镜 → 视频</code>。 <a
+href="https://github.com/xuanyustudio/LocalMiniDrama/blob/534a7b64e1310db0230bdda846893776afadc931/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/xuanyustudio/LocalMiniDrama.git</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> LocalMiniDrama</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 534a7b64e1310db0230bdda846893776afadc931</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="bigbanana-ai-director">BigBanana-AI-Director</h3>
+<p>机制示意：<code>剧本 → 资产 → 首尾关键帧 → 视频</code>。 <a
+href="https://github.com/shuyu-labs/BigBanana-AI-Director/blob/6770a5f204be250b3ceff7028755f1dc576ed181/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/shuyu-labs/BigBanana-AI-Director.git</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> BigBanana-AI-Director</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 6770a5f204be250b3ceff7028755f1dc576ed181</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="open-ai-canvas">open-ai-canvas</h3>
+<p>机制示意：<code>小说 → 拆集 → 人物 → 分镜 → 视频 / 时间线</code>。 <a
+href="https://github.com/ddcat-ai/open-ai-canvas/blob/1d30d601eecaa2645fd9bdd430836d72417353e6/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ddcat-ai/open-ai-canvas.git</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> open-ai-canvas</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 1d30d601eecaa2645fd9bdd430836d72417353e6</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="ai_story">ai_story</h3>
+<p>机制示意：<code>故事 → 素材 → 视频拼接</code>。 <a
+href="https://github.com/xhongc/ai_story/blob/c6fce27af32f4b433dddc5872ceff0002211e0fa/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/xhongc/ai_story.git</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ai_story</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout c6fce27af32f4b433dddc5872ceff0002211e0fa</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="aicomicbuilder">AIComicBuilder</h3>
+<p>机制示意：<code>剧本 → 角色 → 分镜 → 动态漫画</code>。 <a
+href="https://github.com/LingyiChen-AI/AIComicBuilder/blob/e01e7dd501131922fb5051ec36926271d394b4d3/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LingyiChen-AI/AIComicBuilder.git</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> AIComicBuilder</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout e01e7dd501131922fb5051ec36926271d394b4d3</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="aid-studio">aid-studio</h3>
+<p>机制示意：<code>剧本 → 角色场景 → 分镜 → 成片预览</code>。 <a
+href="https://github.com/shijue-aid/aid-studio/blob/e09ee1cdafd36521953c9ca39423f7a15f6dc200/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/shijue-aid/aid-studio.git</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> aid-studio</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout e09ee1cdafd36521953c9ca39423f7a15f6dc200</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="ai-fusion-video">ai-fusion-video</h3>
+<p>机制示意：<code>输入 → Agent 视频任务 → 成片</code>。 <a
+href="https://github.com/Stonewuu/ai-fusion-video/blob/d8815facab5b1ea6fd784b800b5682497f3f2853/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Stonewuu/ai-fusion-video.git</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ai-fusion-video</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout d8815facab5b1ea6fd784b800b5682497f3f2853</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="lingguo-drama">LingGuo-Drama</h3>
+<p>机制示意：<code>文本 → 任务 → FFmpeg 合成</code>。 <a
+href="https://github.com/LingGuoAI/LingGuo-Drama/blob/8a6924adf8142678919b4d9a08b9d60c49dcfbed/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LingGuoAI/LingGuo-Drama.git</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> LingGuo-Drama</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 8a6924adf8142678919b4d9a08b9d60c49dcfbed</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="lumenx">lumenx</h3>
+<p>机制示意：<code>小说 → 剧本分析 → 角色 → 分镜 → 视频</code>。 <a
+href="https://github.com/alibaba/lumenx/blob/26ce27e051322896a9b1ebb5c93611b5fbf7f9ec/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/alibaba/lumenx.git</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lumenx</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 26ce27e051322896a9b1ebb5c93611b5fbf7f9ec</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="reveric">reveric</h3>
+<p>机制示意：<code>小说剧本 → 智能体 → 画布 / 导演台 → 编辑</code>。 <a
+href="https://github.com/looplj/reveric/blob/c17963815109642bfa5bfec40383fe3c13543b37/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/looplj/reveric.git</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> reveric</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout c17963815109642bfa5bfec40383fe3c13543b37</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="novanova-studio">novanova-studio</h3>
+<p>机制示意：<code>创意 → AgentScope 画布 → 异步任务 → 恢复</code>。 <a
+href="https://github.com/Swayingleaves/novanova-studio/blob/121bdcde0419ad38ed9830850e8086688a27f207/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Swayingleaves/novanova-studio.git</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> novanova-studio</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 121bdcde0419ad38ed9830850e8086688a27f207</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="storygen-atelier">StoryGen-Atelier</h3>
+<p>机制示意：<code>分镜 → Gemini 关键帧 → Veo 片段 → ffmpeg</code>。 <a
+href="https://github.com/0xsline/StoryGen-Atelier/blob/033e0c6ea2e54be23209cbaf29875b401e8a2010/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/0xsline/StoryGen-Atelier.git</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> StoryGen-Atelier</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 033e0c6ea2e54be23209cbaf29875b401e8a2010</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h3 id="typetale">TypeTale</h3>
+<p>机制示意：<code>故事 → 角色 → 模型素材 → 视频</code>。 <a
+href="https://github.com/TypeTale/TypeTale/blob/7b8a8da2e381b82c02fa4975390298f1486260ad/README.md">固定版本
+README</a>。</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/TypeTale/TypeTale.git</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> TypeTale</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 7b8a8da2e381b82c02fa4975390298f1486260ad</span></code></pre></div>
+<p>动作：根据该版本 README 启动，输入统一样题。通过条件：3 镜头共 15
+秒，导出 9:16 MP4，保留镜头、模型参数及日志；本次未验证。</p>
+<h2 id="建议优先验证的可移植机制">建议优先验证的可移植机制</h2>
+<p><strong>任务与镜头级持久化加恢复</strong>：每个镜头保存
+input_hash、shot_id、版本、模型、远程任务
+ID、状态、产物位置、计费与审核结果。遇到超时先查原远程任务状态，再决定取回、人工确认或重试；供应商不支持任务查询或幂等时，不能保证不会重复调用或收费。人工退回保留旧版本，只重做受影响镜头。这是建议机制，是否可在现有客户端实现还需验证。</p>
+<p>正常：样题 → 分镜 → 人工确认 → 生成片段 → 合成与验收。<br />
+超时：保存任务编号 → 查询远端 → 取回 / 明确失败后重试 → 合成。<br />
+退回：定位镜头 → 保留旧版 → 重做受影响镜头 → 复审。</p>
+</main></body>
+</html>
